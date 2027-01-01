@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The First Ones | Youseef Elanglizy</title>
+<link rel="icon" href="logo.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Reem+Kufi:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--navy:#0b1b3f;--gold:#c99a2e;--light:#f7dc8a}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{font-family:Cairo,Tahoma,sans-serif;color:var(--navy);background:#f6f8fc;line-height:1.8;min-height:100vh}
+h1,h2{font-family:'Reem Kufi',Cairo,sans-serif;line-height:1.5}
+.bg{position:fixed;inset:0;z-index:-1;background:url(bg.jpg) center/100% 100%;animation:breathe 14s ease-in-out infinite alternate}
+#login{position:relative;min-height:100vh;overflow:hidden;background:#07102a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:20px}
+#login:before{content:"";position:absolute;inset:-30px;background:url(hero.jpg) center/cover;filter:blur(14px) brightness(.5);animation:pan 18s ease-in-out infinite alternate}
+#login>*{position:relative}
+.banner{width:min(760px,100%);border-radius:18px;border:1px solid var(--gold);animation:float 7s ease-in-out infinite,rise 1s}
+form{width:min(420px,100%);padding:22px;border-radius:20px;background:#0b1b3fd9;border:1px solid var(--gold);color:#fff;text-align:center;display:grid;gap:12px;animation:rise 1.2s;box-shadow:0 0 40px #c99a2e55}
+fieldset{border:0;display:flex;gap:10px}
+legend{margin:0 auto 6px}
+fieldset label{flex:1;position:relative}
+fieldset input{position:absolute;opacity:0}
+fieldset span{display:block;padding:9px;border:1px solid var(--gold);border-radius:12px;cursor:pointer;transition:.3s}
+fieldset input:checked+span{background:var(--gold);color:var(--navy);font-weight:800;box-shadow:0 0 18px var(--gold)}
+fieldset input:focus-visible+span,button:focus-visible,a:focus-visible{outline:3px solid var(--light);outline-offset:2px}
+#pass{padding:11px;border-radius:12px;border:1px solid var(--gold);text-align:center;font-size:1.1rem}
+.btn{position:relative;overflow:hidden;display:inline-block;border:1px solid var(--light);border-radius:99px;padding:10px 26px;font:800 1rem Cairo,sans-serif;color:var(--navy);background:linear-gradient(120deg,#b8861f,#f7dc8a,#b8861f);cursor:pointer;text-decoration:none;animation:glow 2.4s ease-in-out infinite;transition:transform .25s}
+.btn:hover{transform:translateY(-3px) scale(1.04)}
+.btn:after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(90deg,transparent,#fffc,transparent);transform:skewX(-20deg);animation:shine 3.2s infinite}
+.btn.off{background:#fff;animation:none}
+#err{color:#ffb4ab}
+header{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:12px;background:#0b1b3fee;border-bottom:2px solid var(--gold)}
+main{width:min(900px,92%);margin:28px auto;text-align:center}
+.logo{width:min(440px,90%);border-radius:28px;border:3px solid var(--gold);animation:float 6s ease-in-out infinite,halo 3s ease-in-out infinite}
+.card{margin:22px 0;padding:22px;border-radius:20px;background:#ffffffe6;border:1px solid var(--gold);box-shadow:0 10px 30px #0b1b3f22;animation:rise .7s both}
+.note{border:3px dashed var(--gold);background:#fff8e1;animation:rise .7s,glow 2s ease-in-out infinite}
+.note .row{margin-top:12px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.subject{font:700 1.3rem 'Reem Kufi',sans-serif;color:#fff;background:linear-gradient(140deg,#0b1b3f,#1d3a7a);border:1px solid var(--gold);border-radius:18px;padding:30px 12px;cursor:pointer;transition:.3s;animation:rise .6s both}
+.subject:hover{transform:translateY(-6px);box-shadow:0 0 26px var(--gold);color:var(--light)}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:16px 0}
+.file{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #c99a2e66}
+.file strong{overflow-wrap:anywhere}
+footer{text-align:center;padding:24px;background:var(--navy);color:#fff;border-top:2px solid var(--gold)}
+@keyframes rise{from{opacity:0;transform:translateY(30px)}}
+@keyframes float{50%{translate:0 -10px}}
+@keyframes pan{to{transform:scale(1.15) translateX(20px)}}
+@keyframes breathe{to{transform:scale(1.05)}}
+@keyframes glow{50%{box-shadow:0 0 22px 4px #e9bd4d99}}
+@keyframes halo{50%{box-shadow:0 0 45px 8px #e9bd4d88}}
+@keyframes shine{60%,100%{left:130%}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<section id="login">
+  <img class="banner" src="hero.jpg" alt="The First Ones: اول ناس توصل واخر ناس تسيب حد وراها">
+  <form id="form">
+    <fieldset><legend>اختار شعبتك</legend>
+      <label><input type="radio" name="track" value="aam" required><span>عام</span></label>
+      <label><input type="radio" name="track" value="nozom"><span>نظم</span></label>
+    </fieldset>
+    <input id="pass" type="password" dir="ltr" placeholder="الباسورد" aria-label="الباسورد" required>
+    <button class="btn">دخول</button>
+    <p id="err" role="alert"></p>
+  </form>
+</section>
+<div id="app" hidden>
+  <div class="bg"></div>
+  <header><button class="btn" data-go="home">الصفحة الرئيسية</button><button class="btn" data-go="subjects">المواد</button><button class="btn off" id="out">تغيير الشعبة</button></header>
+  <main id="main"></main>
+  <footer>إعداد ومسؤول: <strong dir="ltr">Youseef Elanglizy</strong><br><span dir="ltr">The First Ones</span><br><small dir="ltr">Website by zyad wahba</small></footer>
+</div>
+<script>
+const SALT='QNtcobWYRTrZckZ5FW36VA==', IV='4bVBAzfy1zj7zZjL', DATA='neHmD6rz9PXhMHtyu2vmzBcv41qLPRQjkm4+H29cRkUrkVx6lUMW86DdON1mKw2tWO4EaTipDkI/y3r7ocbyP8+Rr1FaW+v2VlIhhlnM2Klk3APZJGHjkmQAaUPX8zvKGiWA7MYO9jE1nHSlvox+3dK0IB2dY/HReZjWUZRpzNAROU8iYr1n5VuG1z9inUafISFNpw9QJVkfGZoBTIXeAK2zhjcHwNfWm8hG8SObXuCI/btWPX8eZtu6tZKfGqcGCKns9g+TQCoaf4oI756CgTPYxDzYwqj66hj0x0xQJ9LueexU8Xzu67fKXbXaHugYIKOHjv8PVPjxQ64ADjz+IHQV7CpZYd9Oqno/5W5EloSPIiW9BO2lLwYTOh1+O/Hpun4ljlUxgEOI+evwFWbvovdGcs+iJJLJb251BMC6WRw+GZsI5XOqbFS97MwVnU+XNW0=';
+const SUBJECTS={math:'رياضيات الأعمال',communication:'طرق ومهارات الاتصال',creative:'التفكير الابتكاري',rights:'حقوق الإنسان',politics:'مبادئ العلوم السياسية',behavior:'مبادئ السلوك التنظيمي'};
+const SECTIONS={lectures:['محاضرات','لسه مفيش محاضرات اترفعت'],bank:['بنك أسئلة','لسه مفيش بنك أسئلة اترفع'],summaries:['ملخصات','لسه مفيش ملخصات اترفعت']};
+const TRACKS={aam:'إدارة أعمال (عام)',nozom:'نظم ومعلومات الأعمال'};
+const $=id=>document.getElementById(id);
+const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let groups, track, view='home', tree, loaded=0;
+
+// عنوان الـ repository بيتعرف لوحده من لينك الموقع
+const owner=location.hostname.split('.')[0];
+const repo=location.pathname.split('/').filter(x=>x&&!x.endsWith('.html'))[0]||location.hostname;
+async function getTree(){
+  if(tree && Date.now()-loaded<60000) return tree;
+  const r=await fetch(`https://api.github.com/repos/${owner}/${repo}/git/trees/HEAD?recursive=1`);
+  if(!r.ok) throw new Error(r.status);
+  tree=(await r.json()).tree; loaded=Date.now(); return tree;
+}
+const note=()=>`<div class="card note"><h2>📌 خد بالك! ادخل جروب شعبتك دلوقتي</h2><p>جروبات ${TRACKS[track]} (تجارة فقط)، وكل واحد يدخل الجروب الخاص بيه.</p><div class="row"><a class="btn" target="_blank" rel="noopener" href="${groups[track].boys}">جروب الولاد فقط</a><a class="btn" target="_blank" rel="noopener" href="${groups[track].girls}">جروب البنات فقط</a></div></div>`;
+function home(){
+  $('main').innerHTML=note()+`<img class="logo" src="logo.jpg" alt="Youseef Elanglizy - The first ones">
+  <div class="card"><h1>أهلًا بأوائل المستقبل</h1><h2>السلام عليكم ورحمة الله وبركاته</h2><h2 dir="ltr">The First Ones</h2><p>هي منصة وجروب لدفعتنا، مساحة تجمعنا على التعاون والمساعدة.</p><p>هدفنا نخلي الطريق أسهل وأوضح للكل من أول يوم لحد التخرج.</p><h2>أول ناس توصل، وآخر ناس تسيب حد وراها</h2></div>
+  <button class="btn" data-go="subjects">ابدأ المذاكرة</button>`;
+}
+function subjects(){
+  $('main').innerHTML=`<div class="card"><h1>مواد ${TRACKS[track]}</h1></div><div class="grid">`+Object.entries(SUBJECTS).map(([k,v],i)=>`<button class="subject" style="animation-delay:${i*.1}s" data-go="${k}-lectures">${v}</button>`).join('')+'</div>';
+}
+async function subject(s,p){
+  const now=view;
+  $('main').innerHTML=`<div class="card"><button class="btn off" data-go="subjects">رجوع للمواد</button><h1>${SUBJECTS[s]}</h1><div class="tabs">`+Object.entries(SECTIONS).map(([k,v])=>`<button class="btn ${k===p?'':'off'}" data-go="${s}-${k}">${v[0]}</button>`).join('')+'</div><div id="files">بيتم التحميل...</div></div>';
+  const dir=`files/${track}/${s}/${p}/`; let list=[];
+  try{ list=(await getTree()).filter(f=>f.path.startsWith(dir)&&/\.pdf$/i.test(f.path)); }catch(e){ console.warn(e); }
+  if(view!==now) return;
+  $('files').innerHTML=list.map(f=>{const name=f.path.slice(dir.length),url=dir+encodeURIComponent(name);
+    return `<div class="file"><strong dir="auto">${esc(name.slice(0,-4))}</strong><span><a class="btn off" href="${url}" target="_blank">فتح</a> <a class="btn" href="${url}" download>تحميل</a></span></div>`}).join('')||`<p>${SECTIONS[p][1]}</p>`;
+}
+function go(v){
+  view=v; const [s,p]=v.split('-');
+  if(v==='home') home(); else if(v==='subjects') subjects(); else subject(s,p);
+  scrollTo(0,0);
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]'); if(b) go(b.dataset.go);});
+$('form').addEventListener('submit',async e=>{
+  e.preventDefault(); $('err').textContent='';
+  try{
+    const base=await crypto.subtle.importKey('raw',new TextEncoder().encode($('pass').value),'PBKDF2',false,['deriveKey']);
+    const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:bytes(SALT),iterations:310000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+    groups=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes(IV)},key,bytes(DATA))));
+    track=new FormData(e.target).get('track');
+    $('login').hidden=true; $('app').hidden=false; go('home');
+  }catch(x){ $('err').textContent='الباسورد غلط، جرب تاني.'; }
+});
+$('out').onclick=()=>{ $('app').hidden=true; $('login').hidden=false; $('form').reset(); };
+</script>
+</body>
+</html>
